@@ -156,14 +156,12 @@ document.querySelectorAll('article p a[href]').forEach(a => {
   if (m) a.closest('p').after(player(m, false));
 });
 
-// Signup form: send a copy of each new address to the owner (FormSubmit), then let follow.it handle the rest
-document.querySelectorAll('form[data-copy]').forEach(f => f.addEventListener('submit', () => {
-  const email = new FormData(f).get('email');
+// Signup: the form posts to FormSubmit (you get the email, visitor lands on /thanks/);
+// in the background we also subscribe the address to follow.it
+document.querySelectorAll('form[data-follow]').forEach(f => f.addEventListener('submit', () => {
+  if (!f.dataset.follow) return;
   try {
-    fetch('https://formsubmit.co/ajax/' + encodeURIComponent(f.dataset.copy), {
-      method: 'POST', keepalive: true,
-      headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-      body: JSON.stringify({ email, _subject: 'New newsletter signup', _template: 'table', _honey: '' })
-    }).catch(() => {});
+    const body = new URLSearchParams({ email: new FormData(f).get('email') });
+    fetch(f.dataset.follow, { method: 'POST', mode: 'no-cors', keepalive: true, body }).catch(() => {});
   } catch (e) {}
 }));

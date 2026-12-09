@@ -11,6 +11,6 @@ og_description: "Notes on missions, technology, faith and life. Sign up, subscri
 # Newsletter signup (follow.it). Leave empty to hide the box.
 newsletter_action: "https://api.follow.it/subscribe"
 
-# Optional: also email each newsletter signup to you via FormSubmit (formsubmit.co).
+# Signups post to FormSubmit (formsubmit.co), which emails each one to you and returns the visitor to /thanks/.
 # Put your email address or the random alias FormSubmit gives you. Leave empty to turn off.
 signup_copy_to: "welldonecafe@proton.me"
