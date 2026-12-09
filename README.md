@@ -1,11 +1,12 @@
 # /welldone.cafe
 ## Publish
-1. In `_config.yml`, set `contact_email` to your email address.
+1. In `_config.yml`, set `contact_email` to your email address (or FormSubmit alias token after activation).
 2. Create a GitHub repo and upload everything in this folder (not the folder itself).
 3. Settings > Pages > Deploy from a branch > `main`, `/ (root)`.
 4. Custom domain: enter `welldone.cafe`. At your DNS provider add A records for `@`:
    185.199.108.153, 185.199.109.153, 185.199.110.153, 185.199.111.153
    and a CNAME `www` -> `YOURNAME.github.io`. Then enable Enforce HTTPS.
+5. Submit the contact form once on the live site and click the FormSubmit activation link sent to your inbox.
 
 ## Write a post
 Add `_posts/YYYY-MM-DD-title.md`:
@@ -28,4 +29,4 @@ Edit `_data/feeds.yml` (replace the sample). Your own RSS is at `/feed.xml`.
 3. `bash push.sh "New post: Post title"`
 
 ## Contact form
-The footer mail dropdown and `/contact/` page both use `_includes/contact-form.html` and open a pre-filled `mailto:` draft to `contact_email` in `_config.yml` with an inline confirmation message.
+The footer mail dropdown and `/contact/` page both use `_includes/contact-form.html` and submit in the background via FormSubmit AJAX to `contact_email` in `_config.yml`, showing an inline confirmation message below the button without leaving the page.

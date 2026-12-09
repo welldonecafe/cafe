@@ -92,4 +92,4 @@ main:has(.sub){margin-top:0}
 .filters{margin:.9rem 0 .75rem}
 .repo{margin-top:.75rem}
 .confirm{margin:.25rem 0 0;font-size:.8rem;color:var(--soft);text-align:center}
-.confirm a{text-decoration:underline}
+form button:disabled{opacity:.6;cursor:default}

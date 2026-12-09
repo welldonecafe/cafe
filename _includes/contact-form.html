@@ -1,7 +1,10 @@
-<form class="stack" data-mailto="{{ site.contact_email }}">
+<form class="stack" action="https://formsubmit.co/{{ site.contact_email }}" method="POST" data-formsubmit="{{ site.contact_email }}">
+  <input type="hidden" name="_subject" value="welldone.cafe contact">
+  <input type="hidden" name="_captcha" value="false">
+  <input type="text" name="_honey" tabindex="-1" autocomplete="off" hidden>
   <label>Name<input name="name" required></label>
   <label>Email<input type="email" name="email" required></label>
   <label>Message<textarea name="message" rows="5" required></textarea></label>
   <button type="submit">Send message</button>
-  <p class="confirm" role="status" hidden>Your email app should open with your message ready to send. If it didn't, email <a href="mailto:{{ site.contact_email }}">{{ site.contact_email }}</a> directly.</p>
+  <p class="confirm" role="status" hidden></p>
 </form>

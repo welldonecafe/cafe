@@ -156,23 +156,44 @@ document.querySelectorAll('article p a[href]').forEach(a => {
   if (m) a.closest('p').after(player(m, false));
 });
 
-// Mailto contact forms (footer dropdown on all pages + /contact/ page)
-document.querySelectorAll('form[data-mailto]').forEach(form => {
-  const confirm = form.querySelector('.confirm');
+// FormSubmit AJAX contact forms (footer dropdown on all pages + /contact/ page)
+document.querySelectorAll('form[data-formsubmit]').forEach(form => {
+  const status = form.querySelector('.confirm');
+  const btn = form.querySelector('button[type="submit"]');
+  const label = btn ? btn.textContent : 'Send message';
   form.addEventListener('input', () => {
-    if (confirm) confirm.hidden = true;
+    if (status && !status.hidden) status.hidden = true;
   });
-  form.addEventListener('submit', e => {
+  form.addEventListener('submit', async e => {
     e.preventDefault();
-    const to = form.dataset.mailto;
-    const data = new FormData(form);
-    const name = (data.get('name') || '').trim();
-    const email = (data.get('email') || '').trim();
-    const message = (data.get('message') || '').trim();
-    const subject = encodeURIComponent(`welldone.cafe message from ${name}`);
-    const body = encodeURIComponent(`From: ${name} <${email}>\n\n${message}`);
-    if (confirm) confirm.hidden = false;
-    form.reset();
-    location.href = `mailto:${to}?subject=${subject}&body=${body}`;
+    const data = Object.fromEntries(new FormData(form));
+    if (data._honey) return;
+    if (btn) { btn.disabled = true; btn.textContent = 'Sending…'; }
+    if (status) { status.hidden = true; status.textContent = ''; }
+    try {
+      const res = await fetch(`https://formsubmit.co/ajax/${form.dataset.formsubmit}`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+        body: JSON.stringify(data)
+      });
+      const out = await res.json().catch(() => ({}));
+      if (!res.ok || out.success === false || out.success === 'false') {
+        throw new Error(out.message || 'Send failed');
+      }
+      form.reset();
+      if (status) {
+        status.textContent = 'Message sent. Thanks for reaching out!';
+        status.hidden = false;
+      }
+    } catch (err) {
+      if (status) {
+        status.textContent = err && err.message && /activat/i.test(err.message)
+          ? err.message
+          : 'Something went wrong. Please try again.';
+        status.hidden = false;
+      }
+    } finally {
+      if (btn) { btn.disabled = false; btn.textContent = label; }
+    }
   });
 });
