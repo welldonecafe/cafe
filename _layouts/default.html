@@ -5,7 +5,7 @@
 <title>{% if page.title %}{{ page.title }} | {{ site.title }}{% else %}{{ site.og_title }}{% endif %}</title>
 <link rel="icon" href="{{ '/assets/logo-circle.png' | relative_url }}?v=4">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Akt:wght@400;500;600&display=swap">
-<link rel="stylesheet" href="{{ '/assets/style.css' | relative_url }}?v=18">
+<link rel="stylesheet" href="{{ '/assets/style.css' | relative_url }}?v=21">
 <script>try{var t=sessionStorage['wd-theme']}catch(e){}document.documentElement.dataset.theme=t||'light'</script>
 {% if page.layout == 'post' %}{% assign t = page.title | append: ' | ' | append: site.title %}{% assign x = page.excerpt | strip_html | strip_newlines | truncate: 155 %}{% assign k = 'article' %}{% else %}{% assign t = site.og_title %}{% assign x = site.og_description %}{% assign k = 'website' %}{% if page.title %}{% assign t = page.title | append: ' | ' | append: site.title %}{% endif %}{% endif %}
 <meta name="description" content="{{ x | escape }}">
@@ -50,5 +50,5 @@
   </details>
 </footer>
 {% endunless %}
-<script src="{{ '/assets/app.js' | relative_url }}?v=18"></script>
+<script src="{{ '/assets/app.js' | relative_url }}?v=21"></script>
 </body></html>

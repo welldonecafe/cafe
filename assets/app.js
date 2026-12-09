@@ -155,3 +155,15 @@ document.querySelectorAll('article p a[href]').forEach(a => {
   const m = media(a.href);
   if (m) a.closest('p').after(player(m, false));
 });
+
+// Signup form: send a copy of each new address to the owner (FormSubmit), then let follow.it handle the rest
+document.querySelectorAll('form[data-copy]').forEach(f => f.addEventListener('submit', () => {
+  const email = new FormData(f).get('email');
+  try {
+    fetch('https://formsubmit.co/ajax/' + encodeURIComponent(f.dataset.copy), {
+      method: 'POST', keepalive: true,
+      headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+      body: JSON.stringify({ email, _subject: 'New newsletter signup', _template: 'table', _honey: '' })
+    }).catch(() => {});
+  } catch (e) {}
+}));

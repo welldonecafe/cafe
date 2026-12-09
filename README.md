@@ -22,3 +22,16 @@ Don't date posts in the future; they stay hidden.
 
 ## Feeds
 Edit `_data/feeds.yml` (replace the sample). Your own RSS is at `/feed.xml`.
+
+## Newsletter (follow.it)
+Signup form posts to `newsletter_action` in `_config.yml` (default `https://api.follow.it/subscribe`).
+First time: open https://follow.it/now from the live site (or add https://welldone.cafe/feed.xml at follow.it), then claim the feed.
+
+## Publishing a post
+1. `bash new.sh "Post title" Faith`
+2. Edit the new file in `_posts/`
+3. `bash push.sh "New post: Post title"`
+GitHub Pages rebuilds `feed.xml`; follow.it checks it and emails subscribers.
+
+## Signup copies (FormSubmit)
+Set `signup_copy_to` in `_config.yml` to your email. Submit the form once on the live site, click the activation link FormSubmit emails you, then replace the address in the config with the random alias from that email.

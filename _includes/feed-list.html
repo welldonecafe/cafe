@@ -1,11 +1,9 @@
 <p class="sub">{{ site.description }}</p>
-  <form action="https://api.web3forms.com/submit" method="POST" class="signup">
-    <input type="hidden" name="access_key" value="{{ site.form_key }}">
-    <input type="hidden" name="subject" value="New newsletter signup">
-    <input type="hidden" name="redirect" value="{{ '/thanks/' | absolute_url }}">
-    <input type="checkbox" name="botcheck" tabindex="-1" hidden>
+{% if site.newsletter_action != "" %}
+  <form action="{{ site.newsletter_action }}" method="POST" class="signup"{% if site.signup_copy_to != "" %} data-copy="{{ site.signup_copy_to }}"{% endif %}>
     <input aria-label="Email" type="email" name="email" placeholder="you@example.com" required><button>subscribe</button>
   </form>
+{% endif %}
 <div class="filters" data-filter><button data-v="all" aria-pressed="true">all/</button><button data-v="Blog">blog/</button><button data-v="Projects">projects/</button><button data-v="Media">media/</button></div>
 <section class="repo">
 <div class="path"><a href="{{ '/' | relative_url }}">main</a> / <a id="crumb" href="{{ '/feeds/' | relative_url }}">feeds</a></div>
