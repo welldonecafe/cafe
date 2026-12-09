@@ -1,7 +1,7 @@
 title: /welldone.cafe
 description: Notes on missions, technology, faith and life.
 url: https://welldone.cafe
-contact_email: bd89514de866764b4cee37abafaa14f5
+contact_email: welldonecafe@proton.me
 permalink: /articles/:title/
 plugins: [jekyll-feed]
 exclude: [README.md, push.sh, new.sh]
