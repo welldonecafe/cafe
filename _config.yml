@@ -1,7 +1,6 @@
 title: /welldone.cafe
 description: Notes on missions, technology, faith and life.
 url: https://welldone.cafe
-form_key: 4b0fcdbe-8169-4ea8-a778-b4f8309cab5e   # Web3Forms access key
 permalink: /articles/:title/
 plugins: [jekyll-feed]
 exclude: [README.md, push.sh, new.sh]

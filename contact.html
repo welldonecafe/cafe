@@ -1,16 +1,44 @@
 ---
 layout: default
 title: Contact
-permalink: /contact/
 ---
-<h1>Say hello</h1>
-<form action="https://api.web3forms.com/submit" method="POST" class="stack">
-  <input type="hidden" name="access_key" value="{{ site.form_key }}">
-    <input type="hidden" name="subject" value="welldone.cafe contact">
-  <input type="hidden" name="redirect" value="{{ '/thanks/' | absolute_url }}">
-  <input type="checkbox" name="botcheck" tabindex="-1" hidden>
-  <label>Name<input name="name" required></label>
-  <label>Email<input type="email" name="email" required></label>
-  <label>Message<textarea name="message" rows="5" required></textarea></label>
-  <button>Send message</button>
+
+<h1>Contact</h1>
+
+<form id="contact-form">
+  <p>
+    <label for="name">Name</label><br>
+    <input id="name" name="name" type="text" required>
+  </p>
+  <p>
+    <label for="email">Email</label><br>
+    <input id="email" name="email" type="email" required>
+  </p>
+  <p>
+    <label for="message">Message</label><br>
+    <textarea id="message" name="message" rows="5" required></textarea>
+  </p>
+  <p>
+    <button type="submit">Send</button>
+  </p>
 </form>
+
+<p id="contact-confirm" style="display:none; margin-top:1rem;">
+  Your email app should now open with your message ready to send. If it didn't open, you can email
+  <a href="mailto:welldonecafe@proton.me">welldonecafe@proton.me</a> directly.
+</p>
+
+<script>
+document.getElementById("contact-form").addEventListener("submit", function (e) {
+  e.preventDefault();
+  var name = document.getElementById("name").value.trim();
+  var email = document.getElementById("email").value.trim();
+  var message = document.getElementById("message").value.trim();
+
+  var subject = encodeURIComponent("Message from " + name);
+  var body = encodeURIComponent("From: " + name + " (" + email + ")\n\n" + message);
+
+  window.location.href = "mailto:welldonecafe@proton.me?subject=" + subject + "&body=" + body;
+  document.getElementById("contact-confirm").style.display = "block";
+});
+</script>
