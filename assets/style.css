@@ -34,7 +34,6 @@ header span,.sub{font-size:.8rem}
 .repo li a{font-size:.8rem}
 header span{font-weight:600;font-size:1rem}
 header img{width:56px;height:56px}
-.signup{display:flex;flex-wrap:wrap;justify-content:center;gap:.4rem;margin:.75rem 0 1rem}
 footer details{width:100%;max-width:24rem}
 .repo{margin-top:1rem}
 footer{flex-direction:column;gap:.75rem}
@@ -89,3 +88,8 @@ article h1{font-size:1.5rem}
 .repo li a.dir{flex:none;font-size:.8rem;color:var(--soft)}
 main:has(.sub){margin-top:0}
 .sub{margin-top:.35rem}
+.sub{margin:.35rem 0 0}
+.filters{margin:.9rem 0 .75rem}
+.repo{margin-top:.75rem}
+.confirm{margin:.25rem 0 0;font-size:.8rem;color:var(--soft);text-align:center}
+.confirm a{text-decoration:underline}

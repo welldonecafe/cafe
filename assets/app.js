@@ -155,3 +155,24 @@ document.querySelectorAll('article p a[href]').forEach(a => {
   const m = media(a.href);
   if (m) a.closest('p').after(player(m, false));
 });
+
+// Mailto contact forms (footer dropdown on all pages + /contact/ page)
+document.querySelectorAll('form[data-mailto]').forEach(form => {
+  const confirm = form.querySelector('.confirm');
+  form.addEventListener('input', () => {
+    if (confirm) confirm.hidden = true;
+  });
+  form.addEventListener('submit', e => {
+    e.preventDefault();
+    const to = form.dataset.mailto;
+    const data = new FormData(form);
+    const name = (data.get('name') || '').trim();
+    const email = (data.get('email') || '').trim();
+    const message = (data.get('message') || '').trim();
+    const subject = encodeURIComponent(`welldone.cafe message from ${name}`);
+    const body = encodeURIComponent(`From: ${name} <${email}>\n\n${message}`);
+    if (confirm) confirm.hidden = false;
+    form.reset();
+    location.href = `mailto:${to}?subject=${subject}&body=${body}`;
+  });
+});

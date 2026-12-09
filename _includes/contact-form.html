@@ -1,0 +1,7 @@
+<form class="stack" data-mailto="{{ site.contact_email }}">
+  <label>Name<input name="name" required></label>
+  <label>Email<input type="email" name="email" required></label>
+  <label>Message<textarea name="message" rows="5" required></textarea></label>
+  <button type="submit">Send message</button>
+  <p class="confirm" role="status" hidden>Your email app should open with your message ready to send. If it didn't, email <a href="mailto:{{ site.contact_email }}">{{ site.contact_email }}</a> directly.</p>
+</form>
