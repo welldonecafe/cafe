@@ -1,16 +1,9 @@
 title: /welldone.cafe
 description: Notes on missions, technology, faith and life.
 url: https://welldone.cafe
-form_key: 3cc7ca54-f96e-45eb-a79e-591165527de7   # Web3Forms access key
+form_key: 4b0fcdbe-8169-4ea8-a778-b4f8309cab5e   # Web3Forms access key
 permalink: /articles/:title/
 plugins: [jekyll-feed]
 exclude: [README.md, push.sh, new.sh]
 og_title: "/welldone.cafe"
 og_description: "Notes on missions, technology, faith and life. Sign up, subscribe, and follow the journey."
-
-# Newsletter signup (follow.it). Leave empty to hide the box.
-newsletter_action: "https://api.follow.it/subscribe"
-
-# Signups post to FormSubmit (formsubmit.co), which emails each one to you and returns the visitor to /thanks/.
-# Uses your FormSubmit alias, so the real address stays private.
-signup_copy_to: "bd89514de866764b4cee37abafaa14f5"

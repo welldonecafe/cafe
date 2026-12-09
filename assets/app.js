@@ -155,13 +155,3 @@ document.querySelectorAll('article p a[href]').forEach(a => {
   const m = media(a.href);
   if (m) a.closest('p').after(player(m, false));
 });
-
-// Signup: the form posts to FormSubmit (you get the email, visitor lands on /thanks/);
-// in the background we also subscribe the address to follow.it
-document.querySelectorAll('form[data-follow]').forEach(f => f.addEventListener('submit', () => {
-  if (!f.dataset.follow) return;
-  try {
-    const body = new URLSearchParams({ email: new FormData(f).get('email') });
-    fetch(f.dataset.follow, { method: 'POST', mode: 'no-cors', keepalive: true, body }).catch(() => {});
-  } catch (e) {}
-}));
