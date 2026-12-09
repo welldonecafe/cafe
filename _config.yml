@@ -12,5 +12,5 @@ og_description: "Notes on missions, technology, faith and life. Sign up, subscri
 newsletter_action: "https://api.follow.it/subscribe"
 
 # Signups post to FormSubmit (formsubmit.co), which emails each one to you and returns the visitor to /thanks/.
-# Put your email address or the random alias FormSubmit gives you. Leave empty to turn off.
-signup_copy_to: "welldonecafe@proton.me"
+# Uses your FormSubmit alias, so the real address stays private.
+signup_copy_to: "bd89514de866764b4cee37abafaa14f5"
