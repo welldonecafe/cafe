@@ -1,0 +1,20 @@
+<p class="sub">{{ site.description }}</p>
+  <form action="https://api.web3forms.com/submit" method="POST" class="signup">
+    <input type="hidden" name="access_key" value="{{ site.form_key }}">
+    <input type="hidden" name="subject" value="New newsletter signup">
+    <input type="hidden" name="redirect" value="{{ '/thanks/' | absolute_url }}">
+    <input type="checkbox" name="botcheck" tabindex="-1" hidden>
+    <input aria-label="Email" type="email" name="email" placeholder="you@example.com" required><button>subscribe</button>
+  </form>
+<div class="filters" data-filter><button data-v="all" aria-pressed="true">all/</button><button data-v="Blog">blog/</button><button data-v="Projects">projects/</button><button data-v="Media">media/</button></div>
+<section class="repo">
+<div class="path"><a href="{{ '/' | relative_url }}">main</a> / <a id="crumb" href="{{ '/feeds/' | relative_url }}">feeds</a></div>
+<ul id="feed">
+{% for p in site.posts %}
+  <li data-kind="Blog" data-slug="{{ p.category | slugify }}" data-date="{{ p.date | date: "%Y-%m-%d" }}"><a href="{{ p.url | relative_url }}">{{ p.title }}</a><a class="dir" href="#{{ p.category | slugify }}">{{ p.category | slugify }}/</a><time>{{ p.date | date: "%Y-%m-%d" }}</time></li>
+{% endfor %}
+</ul>
+<p class="empty">Loading feeds…</p>
+</section>
+<button type="button" id="more" class="more" hidden>Load more</button>
+<script>window.FEEDS={{ site.data.feeds | jsonify }}</script>

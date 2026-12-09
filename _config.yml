@@ -1,0 +1,9 @@
+title: /welldone.cafe
+description: Notes on missions, technology, faith and life.
+url: https://welldone.cafe
+form_key: 3cc7ca54-f96e-45eb-a79e-591165527de7   # Web3Forms access key
+permalink: /articles/:title/
+plugins: [jekyll-feed]
+exclude: [README.md, push.sh]
+og_title: "/welldone.cafe"
+og_description: "Notes on missions, technology, faith and life. Sign up, subscribe, and follow the journey."

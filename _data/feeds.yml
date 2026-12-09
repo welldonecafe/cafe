@@ -1,0 +1,6 @@
+# type: Blog, Projects, Video or Music (the last two show under media/). url must be an RSS/Atom feed.
+# YouTube: https://www.youtube.com/feeds/videos.xml?channel_id=CHANNEL_ID
+- {name: "NetworkChuck", type: Video, url: "https://www.youtube.com/feeds/videos.xml?channel_id=UC9x0AN7BWHpCDHSm9NiJFJQ"}
+- {name: "BibleProject", type: Video, url: "https://www.youtube.com/feeds/videos.xml?channel_id=UCVfwlh9XpX2Y_tQfjeln9QA"}
+- {name: "Jeff Geerling", type: Video, url: "https://www.youtube.com/feeds/videos.xml?channel_id=UCR-DXc1voovS8nhAvccRZhg"}
+- {name: "The Missions Podcast", type: Music, url: "https://missionsshow.com/feed/podcast/default-podcast"}

@@ -1,0 +1,16 @@
+---
+layout: default
+title: Contact
+permalink: /contact/
+---
+<h1>Say hello</h1>
+<form action="https://api.web3forms.com/submit" method="POST" class="stack">
+  <input type="hidden" name="access_key" value="{{ site.form_key }}">
+    <input type="hidden" name="subject" value="welldone.cafe contact">
+  <input type="hidden" name="redirect" value="{{ '/thanks/' | absolute_url }}">
+  <input type="checkbox" name="botcheck" tabindex="-1" hidden>
+  <label>Name<input name="name" required></label>
+  <label>Email<input type="email" name="email" required></label>
+  <label>Message<textarea name="message" rows="5" required></textarea></label>
+  <button>Send message</button>
+</form>
