@@ -1,0 +1,85 @@
+name: Send Latest RSS Post to Subscribers
+
+on:
+  push:
+    paths:
+      - "_posts/**"
+  workflow_dispatch:
+
+jobs:
+  send-rss:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Wait for GitHub Pages to rebuild feed.xml
+        if: github.event_name == 'push'
+        run: sleep 90
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Fetch latest item from /feed.xml
+        id: rss
+        run: |
+          node -e '
+          const fs = require("fs");
+          const domain = fs.readFileSync("CNAME", "utf8").trim();
+          const feedUrl = `https://${domain}/feed.xml`;
+
+          (async () => {
+            const res = await fetch(feedUrl);
+            if (!res.ok) throw new Error(`Failed to fetch ${feedUrl}: ${res.status}`);
+            const xml = await res.text();
+
+            // Supports both Atom (<entry>, default for Jekyll) and RSS 2.0 (<item>)
+            const entry = xml.match(/<(?:entry|item)[\s\S]*?<\/(?:entry|item)>/i)?.[0];
+            if (!entry) throw new Error("No entries found in feed.xml");
+
+            const clean = (s) => (s || "")
+              .replace(/<!\[CDATA\[|\]\]>/g, "")
+              .replace(/<[^>]+>/g, "")
+              .replace(/&amp;/g, "&")
+              .replace(/&lt;/g, "<")
+              .replace(/&gt;/g, ">")
+              .replace(/&quot;/g, "\"")
+              .replace(/&#39;/g, "\x27")
+              .trim();
+
+            const title = clean(entry.match(/<title[^>]*>([\s\S]*?)<\/title>/i)?.[1]);
+            const link = (
+              entry.match(/<link[^>]*href=["\x27]([^"\x27]+)["\x27]/i)?.[1] ||
+              entry.match(/<link[^>]*>([\s\S]*?)<\/link>/i)?.[1] ||
+              `https://${domain}`
+            ).trim();
+            const summary = clean(
+              entry.match(/<(?:summary|description)[^>]*>([\s\S]*?)<\/(?:summary|description)>/i)?.[1]
+            );
+
+            fs.appendFileSync(process.env.GITHUB_OUTPUT, `title=${title}\n`);
+            fs.appendFileSync(process.env.GITHUB_OUTPUT, `link=${link}\n`);
+            fs.appendFileSync(process.env.GITHUB_OUTPUT, `summary<<EOF\n${summary}\nEOF\n`);
+          })();
+          '
+
+      - name: Email latest RSS update to subscribers
+        uses: dawidd6/action-send-mail@v3
+        with:
+          server_address: ${{ secrets.SMTP_SERVER }}
+          server_port: ${{ secrets.SMTP_PORT }}
+          username: ${{ secrets.SMTP_USERNAME }}
+          password: ${{ secrets.SMTP_PASSWORD }}
+          subject: "New Post: ${{ steps.rss.outputs.title }}"
+          to: ${{ secrets.SMTP_USERNAME }}
+          bcc: ${{ secrets.SUBSCRIBERS }}
+          from: ${{ secrets.SMTP_USERNAME }}
+          body: |
+            ${{ steps.rss.outputs.title }}
+
+            ${{ steps.rss.outputs.summary }}
+
+            Read the full post here:
+            ${{ steps.rss.outputs.link }}
