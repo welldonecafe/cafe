@@ -37,17 +37,7 @@
 <footer>
   <details>
     <summary aria-label="Contact" title="Contact"><svg viewBox="0 0 24 18" aria-hidden="true"><path d="M1 1h22v16H1zM1 2l11 8 11-8"/></svg></summary>
-    <form action="https://api.web3forms.com/submit" method="POST" class="stack">
-    <input type="hidden" name="access_key" value="{{ site.form_key }}">
-    <input type="hidden" name="subject" value="welldone.cafe contact">
-    <input type="hidden" name="redirect" value="{{ '/thanks/' | absolute_url }}">
-    <input type="checkbox" name="botcheck" tabindex="-1" hidden>
-    <label>Name<input name="name" required></label>
-    <label>Email<input type="email" name="email" required></label>
-    <label>Message<textarea name="message" rows="5" required></textarea></label>
-    <button>Send message</button>
-    </form>
-  </details>
+</details>
 </footer>
 {% endunless %}
 <script src="{{ '/assets/app.js' | relative_url }}?v=26"></script>
