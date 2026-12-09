@@ -5,7 +5,7 @@
 <title>{% if page.title %}{{ page.title }} | {{ site.title }}{% else %}{{ site.og_title }}{% endif %}</title>
 <link rel="icon" href="{{ '/assets/logo-circle.png' | relative_url }}?v=4">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Akt:wght@400;500;600&display=swap">
-<link rel="stylesheet" href="{{ '/assets/style.css' | relative_url }}?v=28">
+<link rel="stylesheet" href="{{ '/assets/style.css' | relative_url }}?v=29">
 <script>try{var t=sessionStorage['wd-theme']}catch(e){}document.documentElement.dataset.theme=t||'light'</script>
 {% if page.layout == 'post' %}{% assign t = page.title | append: ' | ' | append: site.title %}{% assign x = page.excerpt | strip_html | strip_newlines | truncate: 155 %}{% assign k = 'article' %}{% else %}{% assign t = site.og_title %}{% assign x = site.og_description %}{% assign k = 'website' %}{% if page.title %}{% assign t = page.title | append: ' | ' | append: site.title %}{% endif %}{% endif %}
 <meta name="description" content="{{ x | escape }}">
@@ -28,7 +28,7 @@
 {% feed_meta %}
 </head>
 <body>
-<div class="tools"><a href="{{ '/feed.xml' | relative_url }}">/rss</a><button id="bolt" type="button" aria-label="Dark mode">[<svg viewBox="0 0 12 18" aria-hidden="true"><path d="M7 1 1 10h4l-1 7 7-10H7z"/></svg>]</button></div>
+<div class="tools"><a href="{{ '/feed.xml' | relative_url }}" target="_blank" rel="noopener noreferrer">/rss</a><button id="bolt" type="button" aria-label="Dark mode">[<svg viewBox="0 0 12 18" aria-hidden="true"><path d="M7 1 1 10h4l-1 7 7-10H7z"/></svg>]</button></div>
 <header>
   <a href="{{ '/' | relative_url }}"><img src="{{ '/assets/logo-circle.png' | relative_url }}?v=4" alt="" width="56" height="56"><span>{{ site.title }}</span></a>
 </header>
@@ -41,5 +41,5 @@
   </details>
 </footer>
 {% endunless %}
-<script src="{{ '/assets/app.js' | relative_url }}?v=28"></script>
+<script src="{{ '/assets/app.js' | relative_url }}?v=29"></script>
 </body></html>

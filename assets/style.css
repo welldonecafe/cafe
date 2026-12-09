@@ -93,3 +93,6 @@ main:has(.sub){margin-top:0}
 .repo{margin-top:.75rem}
 .confirm{margin:.25rem 0 0;font-size:.8rem;color:var(--soft);text-align:center}
 form button:disabled{opacity:.6;cursor:default}
+.filters{align-items:center}
+.filters a{padding:.35rem .6rem;border:1px solid transparent;border-radius:4px;line-height:normal}
+.filters a:hover{color:var(--accent)}

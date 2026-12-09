@@ -74,6 +74,7 @@ function playButton(li, m, title) {
 // The URL anchor is the filter: #faith, #blog, #media or #d-2026-12-07
 const KINDS = { blog: 'Blog', projects: 'Projects', media: 'Media' };
 const crumb = document.getElementById('crumb');
+const crumbBase = crumb ? crumb.getAttribute('href') : '';
 const apply = () => {
   const h = location.hash.slice(1);
   let shown = 0;
@@ -85,10 +86,10 @@ const apply = () => {
     if (li.hidden && open && li.contains(open.el)) close();
   });
   document.querySelectorAll('[data-filter] button').forEach(x =>
-    x.setAttribute('aria-pressed', x.dataset.v.toLowerCase() === (h || 'all')));
+    x.setAttribute('aria-pressed', !!h && x.dataset.v.toLowerCase() === h));
   if (crumb) {
     crumb.textContent = h.replace(/^d-/, '') || 'feeds';
-    crumb.href = h ? '#' + h : crumb.getAttribute('href');
+    crumb.href = h ? '#' + h : crumbBase;
   }
   if (more) more.hidden = shown <= limit;
   const empty = document.querySelector('.empty');
@@ -99,7 +100,8 @@ const apply = () => {
 };
 document.querySelectorAll('[data-filter] button').forEach(b => b.onclick = () => {
   const v = b.dataset.v.toLowerCase();
-  history.pushState(null, '', v === 'all' ? location.pathname : '#' + v);
+  const active = location.hash.slice(1) === v;
+  history.pushState(null, '', active ? location.pathname : '#' + v);
   limit = 7;
   apply();
 });
@@ -128,6 +130,7 @@ async function loadFeeds() {
     };
     const a = add('a', i.title);
     a.href = i.link; a.title = i.source;
+    a.target = '_blank'; a.rel = 'noopener noreferrer';
     const e = i.enclosure || {};
     const m = (e.link && media(e.link, e.type || '')) || media(i.link);
     if (m) playButton(li, m, i.title);
@@ -150,7 +153,16 @@ async function loadFeeds() {
 apply();
 if (list) loadFeeds();
 
-// Media links inside posts get a player underneath
+// External links inside posts open in a new tab; media links also get a player underneath
+document.querySelectorAll('article a[href]').forEach(a => {
+  if (a.closest('.meta')) return;
+  let u;
+  try { u = new URL(a.href, location.href); } catch (e) { return; }
+  if (/^https?:$/.test(u.protocol) && u.origin !== location.origin) {
+    a.target = '_blank';
+    a.rel = 'noopener noreferrer';
+  }
+});
 document.querySelectorAll('article p a[href]').forEach(a => {
   const m = media(a.href);
   if (m) a.closest('p').after(player(m, false));
