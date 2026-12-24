@@ -8,6 +8,8 @@ A [meta-analysis in PLOS Medicine](https://doi.org/10.1371/journal.pmed.1000316)
 
 Robert Waldinger, who directs the long-running Harvard Study of Adult Development, tells that study's story in his TED talk, [What makes a good life?](https://youtu.be/8KkKuTCFvzI)
 
+Language is learned in relationship too. I won't learn Japanese well without friends who are patient with me, and the Gospel has always travelled from one friend to another.
+
 The practical step is small. Call one person today, with no agenda.
 
 ## Sources

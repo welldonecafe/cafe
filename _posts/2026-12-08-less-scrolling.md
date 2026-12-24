@@ -8,7 +8,7 @@ In a [University of Pennsylvania experiment](https://doi.org/10.1521/jscp.2018.3
 
 It was a small study of undergraduates, and it has since been challenged. A [four-study replication published in November 2026](https://journals.sagepub.com/doi/10.1177/21677026261466634) found that asking young adults to limit social media did not improve well-being. Most participants also did not stick to the limit.
 
-You can still run your own test. Set a timer for a week, and spend some of the saved time with a person, a book or a prayer.
+You can still run your own test. Set a timer for a week, and spend some of the saved time with a person, with Scripture, in prayer, or on twenty minutes of Japanese.
 
 ## Sources
 
