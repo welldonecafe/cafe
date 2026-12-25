@@ -1,12 +1,15 @@
-# type: Blog, Projects, Video or Music (the last two show under media/). url must be an RSS/Atom feed.
+# type: Blog, Projects, or Video/Music (shown under media/). url must be an RSS/Atom feed.
 # YouTube: https://www.youtube.com/feeds/videos.xml?channel_id=CHANNEL_ID
 # Blog: Japan missions and the church
 - {name: "Japan Harvest", type: Blog, url: "https://japanharvest.org/feed/"}
-# Media: Jesus, Japanese study and missions
-- {name: "BibleProject", type: Video, url: "https://www.youtube.com/feeds/videos.xml?channel_id=UCVfwlh9XpX2Y_tQfjeln9QA"}
+# Media: learning Japanese
 - {name: "Nihongo Learning (Yuta)", type: Video, url: "https://www.youtube.com/feeds/videos.xml?channel_id=UC6Xtu6v_op552SsOr5_jWrg"}
-- {name: "The Missions Podcast", type: Music, url: "https://missionsshow.com/feed/podcast/default-podcast"}
-# Projects: this site and Japanese-study tools
+# Projects: open-source tools for learning and reading Japanese
+- {name: "Anki - 26.11", type: Projects, url: "https://github.com/ankitects/anki/releases.atom"}
+- {name: "Anki-Connect", type: Projects, url: "https://github.com/FooSoft/anki-connect/releases.atom"}
+- {name: "Yomitan", type: Projects, url: "https://github.com/yomidevs/yomitan/releases.atom"}
+- {name: "mokuro", type: Projects, url: "https://github.com/kha-white/mokuro/releases.atom"}
+- {name: "manga-ocr", type: Projects, url: "https://github.com/kha-white/manga-ocr/releases.atom"}
+- {name: "ttu ebook reader", type: Projects, url: "https://github.com/ttu-ttu/ebook-reader/releases.atom"}
+- {name: "MaruReader", type: Projects, url: "https://github.com/classicsc/MaruReader/commits/main.atom"}
 - {name: "WellDone.Cafe", type: Projects, url: "https://github.com/welldonecafe/main/commits/main.atom"}
-- {name: "Yomitan (Japanese dictionary)", type: Projects, url: "https://github.com/yomidevs/yomitan/releases.atom"}
-- {name: "Anki (flashcards)", type: Projects, url: "https://github.com/ankitects/anki/releases.atom"}
