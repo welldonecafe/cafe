@@ -115,7 +115,15 @@ async function loadFeeds() {
     const r = await fetch('https://api.rss2json.com/v1/api.json?rss_url=' + encodeURIComponent(f.url));
     const d = await r.json();
     if (d.status !== 'ok') throw new Error(f.name);
-    return d.items.slice(0, 2).map((i, rank) => ({ ...i, rank, type: f.type, source: f.name }));
+    const proj = f.type === 'Projects';
+    return d.items.slice(0, proj ? 1 : 2).map((i, rank) => {
+      let label = i.title;
+      if (proj) {
+        if (!label.toLowerCase().includes(f.name.toLowerCase())) label = f.name + ' - ' + label;
+        if (label.length > 44) label = label.slice(0, 43) + '…';
+      }
+      return { ...i, label, rank, type: f.type, source: f.name };
+    });
   }));
   for (const i of results.flatMap(r => r.value || [])) {
     if (!/^https?:/.test(i.link)) continue;
@@ -128,8 +136,8 @@ async function loadFeeds() {
       const el = document.createElement(tag);
       el.textContent = text; el.className = cls; li.append(el); return el;
     };
-    const a = add('a', i.title);
-    a.href = i.link; a.title = i.source;
+    const a = add('a', i.label);
+    a.href = i.link; a.title = i.title;
     a.target = '_blank'; a.rel = 'noopener noreferrer';
     const e = i.enclosure || {};
     const m = (e.link && media(e.link, e.type || '')) || media(i.link);
