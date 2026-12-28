@@ -96,3 +96,11 @@ form button:disabled{opacity:.6;cursor:default}
 .filters{align-items:center}
 .filters a{padding:.35rem .6rem;border:1px solid transparent;border-radius:4px;line-height:normal}
 .filters a:hover{color:var(--accent)}
+article img{height:auto;display:block;margin:.75rem 0}
+article figure{margin:1rem 0}
+article figcaption{font-size:.8rem;color:var(--soft);margin-top:.25rem}
+article hr{border:0;border-top:1px solid var(--line);margin:1.25rem 0}
+article .table-wrap{overflow-x:auto;margin:1rem 0}
+article table{width:100%;border-collapse:collapse;font-size:.88rem}
+article th,article td{border:1px solid var(--line);padding:.45rem .6rem;text-align:left;vertical-align:top}
+article th{background:var(--bg);font-weight:600}
