@@ -104,3 +104,5 @@ article .table-wrap{overflow-x:auto;margin:1rem 0}
 article table{width:100%;border-collapse:collapse;font-size:.88rem}
 article th,article td{border:1px solid var(--line);padding:.45rem .6rem;text-align:left;vertical-align:top}
 article th{background:var(--bg);font-weight:600}
+.tools a.rss{display:inline-flex;align-items:center;gap:.25rem}
+.tools a.rss svg{width:13px;height:13px;display:block;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round}
