@@ -1,13 +1,14 @@
+# Projects are hidden for now: remove the leading "# " on the Projects lines below to bring them back
 # type: Blog, Projects, or Video/Music (shown under media/). url must be an RSS/Atom feed.
 # Projects show one line each: "name - latest release".
 # YouTube: https://www.youtube.com/feeds/videos.xml?channel_id=CHANNEL_ID
 - {name: "Japan Harvest", type: Blog, url: "https://japanharvest.org/feed/"}
 - {name: "Nihongo Learning (Yuta)", type: Video, url: "https://www.youtube.com/feeds/videos.xml?channel_id=UC6Xtu6v_op552SsOr5_jWrg"}
-- {name: "Anki", type: Projects, url: "https://github.com/ankitects/anki/releases.atom"}
-- {name: "Anki-Connect", type: Projects, url: "https://github.com/FooSoft/anki-connect/releases.atom"}
-- {name: "Yomitan", type: Projects, url: "https://github.com/yomidevs/yomitan/releases.atom"}
-- {name: "mokuro", type: Projects, url: "https://github.com/kha-white/mokuro/releases.atom"}
-- {name: "manga-ocr", type: Projects, url: "https://github.com/kha-white/manga-ocr/releases.atom"}
-- {name: "ttu", type: Projects, url: "https://github.com/ttu-ttu/ebook-reader/releases.atom"}
-- {name: "MaruReader", type: Projects, url: "https://github.com/classicsc/MaruReader/commits/main.atom"}
-- {name: "WellDone.Cafe", type: Projects, url: "https://github.com/welldonecafe/main/commits/main.atom"}
+# - {name: "Anki", type: Projects, url: "https://github.com/ankitects/anki/releases.atom"}
+# - {name: "Anki-Connect", type: Projects, url: "https://github.com/FooSoft/anki-connect/releases.atom"}
+# - {name: "Yomitan", type: Projects, url: "https://github.com/yomidevs/yomitan/releases.atom"}
+# - {name: "mokuro", type: Projects, url: "https://github.com/kha-white/mokuro/releases.atom"}
+# - {name: "manga-ocr", type: Projects, url: "https://github.com/kha-white/manga-ocr/releases.atom"}
+# - {name: "ttu", type: Projects, url: "https://github.com/ttu-ttu/ebook-reader/releases.atom"}
+# - {name: "MaruReader", type: Projects, url: "https://github.com/classicsc/MaruReader/commits/main.atom"}
+# - {name: "WellDone.Cafe", type: Projects, url: "https://github.com/welldonecafe/main/commits/main.atom"}
