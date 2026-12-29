@@ -4,7 +4,7 @@ date: 2026-04-08
 title: "The Parable of the Master's Bowl"
 category: Faith
 ---
-![]({{ '/assets/posts/the-parable-of-the-masters-bowl/IMG_1132.jpeg' | relative_url }})
+![A bowl repaired with gold, in the kintsugi style]({{ '/assets/posts/the-parable-of-the-masters-bowl/IMG_1132.jpeg' | relative_url }})
 
 Imagine a tea bowl of great value, handcrafted with love by a master potter. For years, it serves its purpose, holding warmth and offering comfort. But one day, it falls. In an instant, the bowl is shattered—not just into two pieces, but into dozens of jagged, sharp fragments.
 

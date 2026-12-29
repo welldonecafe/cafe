@@ -59,7 +59,7 @@ See also: [The Big Insight]({{ '/articles/the-big-insight/' | relative_url }})
 - [Redemptive Analogies](https://www.audible.com/pd/B0F8Z7N7X5?source_code=ASSORAP0511160006&share_location=library_overflow):
 - Culture (Anime)
 
-![]({{ '/assets/posts/helpful-resources/image.png' | relative_url }})
+![Anime as a culture resource]({{ '/assets/posts/helpful-resources/image.png' | relative_url }})
 
 ## Culture
 
